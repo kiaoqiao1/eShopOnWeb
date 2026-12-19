@@ -72,4 +72,14 @@ public class BasketAddItem
 
         Assert.Throws<ArgumentOutOfRangeException>(() => basket.AddItem(_testCatalogItemId, _testUnitPrice, -2));
     }
+
+    [Fact]
+    public void CantAddQuantityWhenTheTotalWouldOverflow()
+    {
+        var basket = new Basket(_buyerId);
+        basket.AddItem(_testCatalogItemId, _testUnitPrice, int.MaxValue);
+
+        Assert.Throws<OverflowException>(() => basket.AddItem(_testCatalogItemId, _testUnitPrice, 1));
+        Assert.Equal(int.MaxValue, basket.Items.Single().Quantity);
+    }
 }
